@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="sample.ViewStudentController"
+            prefWidth="1200" prefHeight="700"
+            style="-fx-background-color: linear-gradient(to bottom right, #0f2027, #203a43, #2c5364);">
+
+    <VBox alignment="TOP_CENTER" spacing="20"
+          layoutX="20" layoutY="20" prefWidth="1040" prefHeight="700">
+
+        <!-- Search Box -->
+        <HBox alignment="CENTER_LEFT" spacing="10">
+            <Label text="Search Student:" style="-fx-text-fill: white; -fx-font-size: 14px;"/>
+            <TextField fx:id="searchField" promptText="Enter Student Name or ID" prefWidth="300"/>
+            <Button text="Search" fx:id="searchBtn" style="-fx-background-color: #00b894; -fx-text-fill: white; -fx-background-radius: 5;"/>
+        </HBox>
+
+        <!-- Student Table -->
+        <TableView fx:id="studentTable" prefWidth="800" prefHeight="500"
+                   style="-fx-background-radius: 10; -fx-border-radius: 10; -fx-background-color: rgba(255,255,255,0.95);">
+            <columns>
+                <TableColumn fx:id="colStudentId" text="Student ID" prefWidth="100"/>
+                <TableColumn fx:id="colStudentName" text="Name" prefWidth="120"/>
+                <TableColumn fx:id="colGender" text="Gender" prefWidth="100"/>
+                <TableColumn fx:id="colDOB" text="Date of Birth" prefWidth="120"/>
+                <TableColumn fx:id="colBloodGroup" text="Blood Group" prefWidth="100"/>
+                <TableColumn fx:id="colParentPhone" text="Parent Phone" prefWidth="100"/>
+                <TableColumn fx:id="colEmail" text="Email" prefWidth="150"/>
+                <TableColumn fx:id="colAddress" text="Address" prefWidth="150"/>
+                <TableColumn fx:id="colStandard" text="Standard" prefWidth="100"/>
+                <TableColumn fx:id="colSection" text="Section" prefWidth="100"/>
+                <TableColumn fx:id="colMedium" text="Medium" prefWidth="100"/>
+                <TableColumn fx:id="colJoiningDate" text="Joining Date" prefWidth="120"/>
+            </columns>
+        </TableView>
+
+    </VBox>
+</AnchorPane>

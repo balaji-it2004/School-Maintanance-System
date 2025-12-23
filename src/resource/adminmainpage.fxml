@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="sample.AdminmainpageController"
+            prefWidth="1200" prefHeight="700"
+            style="-fx-background-color: linear-gradient(to bottom, #0f2027, #203a43, #2c5364);">
+
+    <!-- ===== Top Navigation Bar ===== -->
+  <HBox layoutY="0" prefHeight="55"
+      style="-fx-background-color: #1a1a1a; -fx-padding: 10;"
+      alignment="CENTER_LEFT"
+      spacing="10">
+
+    <!-- Menu Button -->
+    <Button fx:id="menuButton" text="☰"
+            style="-fx-font-size: 20; -fx-text-fill: white; -fx-background-color: transparent;"
+            onAction="#toggleMenu"/>
+
+    <!-- Page Title -->
+    <Label fx:id="pageTitle" text="Admin Dashboard"
+           style="-fx-text-fill: white; -fx-font-size: 18;"/>
+
+    <!-- Spacer to push profile to right -->
+    <Region HBox.hgrow="ALWAYS"/>
+
+    <!-- Profile Label on top-right -->
+    <Label fx:id="profileLabel" text="👤 Admin"
+           style="-fx-text-fill: white; -fx-font-size: 15; -fx-font-weight: bold;"/>
+</HBox>
+
+
+    <!-- ===== Side Menu with ScrollPane ===== -->
+    <ScrollPane fx:id="sideMenuScroll" layoutY="55" prefWidth="250" visible="false"
+                hbarPolicy="NEVER" vbarPolicy="AS_NEEDED"
+                fitToWidth="true" fitToHeight="true"
+                AnchorPane.topAnchor="55" AnchorPane.bottomAnchor="0"
+                style="-fx-background-color: #222; -fx-padding: 0;">
+        <VBox fx:id="sideMenu" spacing="10" style="-fx-padding: 20; -fx-background-color: #222;">
+            <!-- Existing menu buttons remain unchanged -->
+            <Label text="Main Menu"
+                   style="-fx-text-fill: #ccc; -fx-font-size: 15; -fx-font-weight: bold;"/>
+            <Separator/>
+            <Button text="Staff Details" onAction="#openStaffDetails" style="-fx-background-color: #333; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14px; -fx-pref-width: 210px; -fx-pref-height: 40px; -fx-background-radius: 8;"/>
+            <Button text="Student Details" onAction="#openStudentDetails" style="-fx-background-color: #333; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14px; -fx-pref-width: 210px; -fx-pref-height: 40px; -fx-background-radius: 8;"/>
+            <Button text="Student Mark Details " onAction="#openMarkDetails" style="-fx-background-color: #333; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14px; -fx-pref-width: 210px; -fx-pref-height: 40px; -fx-background-radius: 8;"/>
+            <Button text="Student Complaint Box" onAction="#openComplaintBox" style="-fx-background-color: #333; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14px; -fx-pref-width: 210px; -fx-pref-height: 40px; -fx-background-radius: 8;"/>
+            <Button text="Student Attendance" onAction="#openStudentAttendance" style="-fx-background-color: #333; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14px; -fx-pref-width: 210px; -fx-pref-height: 40px; -fx-background-radius: 8;"/>
+            <Button text="Teacher Attendance" onAction="#openTeacherAttendance" style="-fx-background-color: #333; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14px; -fx-pref-width: 210px; -fx-pref-height: 40px; -fx-background-radius: 8;"/>
+            <Button text="Teacher Permission" onAction="#openTeacherPermission" style="-fx-background-color: #333; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14px; -fx-pref-width: 210px; -fx-pref-height: 40px; -fx-background-radius: 8;"/>
+            <Button text="Create Exam Timetable" onAction="#openExamTimetable" style="-fx-background-color: #333; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14px; -fx-pref-width: 210px; -fx-pref-height: 40px; -fx-background-radius: 8;"/>
+            <Button text="Exam Seat Allocation" onAction="#openSeatAllocation" style="-fx-background-color: #333; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14px; -fx-pref-width: 210px; -fx-pref-height: 40px; -fx-background-radius: 8;"/>
+            <Button text="Hallticket Creation" onAction="#openHallticket" style="-fx-background-color: #333; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14px; -fx-pref-width: 210px; -fx-pref-height: 40px; -fx-background-radius: 8;"/>
+            <Button text="Alert Box" onAction="#openAlertBox" style="-fx-background-color: #333; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14px; -fx-pref-width: 210px; -fx-pref-height: 40px; -fx-background-radius: 8;"/>
+            <Button text="School Maintenance Entry" onAction="#openMaintenance" style="-fx-background-color: #333; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14px; -fx-pref-width: 210px; -fx-pref-height: 40px; -fx-background-radius: 8;"/>
+            <Button text="Settings" onAction="#openSettings" style="-fx-background-color: #333; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14px; -fx-pref-width: 210px; -fx-pref-height: 40px; -fx-background-radius: 8;"/>
+        </VBox>
+    </ScrollPane>
+
+    <!-- ===== Main Content Area ===== -->
+    <AnchorPane fx:id="contentArea" layoutY="55" layoutX="0" prefWidth="1200" prefHeight="645"
+                style="-fx-background-color: white; -fx-padding: 20;">
+        <Label fx:id="welcomeLabel" text="Welcome!"
+               layoutX="500" layoutY="300"
+               style="-fx-font-size: 22; -fx-text-fill: #333;"/>
+    </AnchorPane>
+
+</AnchorPane>

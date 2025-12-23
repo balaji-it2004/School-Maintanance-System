@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.effect.DropShadow?>
+
+<AnchorPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="sample.StudentMarkDetailsController"
+            fx:id="studentMarkDetailsAnchorPane"
+            prefWidth="1200" prefHeight="700"
+            style="-fx-background-color: linear-gradient(to bottom right, #0f2027, #203a43, #2c5364);">
+
+    <Label text="Student Marks Management"
+           layoutX="360" layoutY="80"
+           style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+
+    <GridPane layoutX="300" layoutY="250" hgap="100" alignment="CENTER">
+        <Button fx:id="enterMarksBtn" text="Enter Student Marks"
+                prefWidth="220" prefHeight="180"
+                style="-fx-background-radius: 20; -fx-font-size: 18px;
+                       -fx-background-color: linear-gradient(to bottom right, #56CCF2, #2F80ED);
+                       -fx-text-fill: white; -fx-cursor: hand;">
+            <effect><DropShadow radius="15" color="#00000088"/></effect>
+            <GridPane.columnIndex>0</GridPane.columnIndex>
+        </Button>
+
+        <Button fx:id="viewMarksBtn" text="View Marks"
+                prefWidth="220" prefHeight="180"
+                style="-fx-background-radius: 20; -fx-font-size: 18px;
+                       -fx-background-color: linear-gradient(to bottom right, #11998e, #38ef7d);
+                       -fx-text-fill: white; -fx-cursor: hand;">
+            <effect><DropShadow radius="15" color="#00000088"/></effect>
+            <GridPane.columnIndex>1</GridPane.columnIndex>
+        </Button>
+    </GridPane>
+
+</AnchorPane>

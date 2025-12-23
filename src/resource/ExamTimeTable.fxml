@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.text.*?>
+
+<AnchorPane prefWidth="900" prefHeight="700" xmlns:fx="http://javafx.com/fxml" fx:controller="sample.ExamTimeTableController">
+
+    <VBox spacing="20" alignment="TOP_CENTER" AnchorPane.topAnchor="10" AnchorPane.leftAnchor="10" AnchorPane.rightAnchor="10">
+        
+        <!-- TITLE -->
+        <Label text="Exam Time Table Creation"
+               style="-fx-font-size: 24px; -fx-font-weight: bold;" />
+
+        <!-- EXAM DETAILS GRID -->
+        <GridPane hgap="15" vgap="15">
+            <columnConstraints>
+                <ColumnConstraints percentWidth="30"/>
+                <ColumnConstraints percentWidth="70"/>
+            </columnConstraints>
+
+            <Label text="Select Class:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <ComboBox fx:id="classCombo" GridPane.rowIndex="0" GridPane.columnIndex="1" promptText="Choose class"/>
+
+            <Label text="Selected Classes:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <TextField fx:id="selectedClassField" GridPane.rowIndex="1" GridPane.columnIndex="1" editable="false" promptText="Example: 6,7"/>
+
+            <Label text="Session:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <ComboBox fx:id="sessionCombo" GridPane.rowIndex="2" GridPane.columnIndex="1" promptText="Morning/Afternoon"/>
+
+            <Label text="Start Time:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+            <TextField fx:id="startTimeField" GridPane.rowIndex="3" GridPane.columnIndex="1" promptText="10:00 AM"/>
+
+            <Label text="End Time:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+            <TextField fx:id="endTimeField" GridPane.rowIndex="4" GridPane.columnIndex="1" promptText="12:00 PM"/>
+
+            <Label text="Subject:" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+            <ComboBox fx:id="subjectCombo" GridPane.rowIndex="5" GridPane.columnIndex="1" promptText="Select subject"/>
+
+            <Label text="Exam Date:" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+            <DatePicker fx:id="datePicker" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+        </GridPane>
+
+        <!-- TABLE -->
+        <TableView fx:id="examTable" prefHeight="250" prefWidth="800">
+            <columns>
+                <TableColumn fx:id="colClass" text="Class" prefWidth="100"/>
+                <TableColumn fx:id="colSubject" text="Subject" prefWidth="150"/>
+                <TableColumn fx:id="colDate" text="Date" prefWidth="120"/>
+                <TableColumn fx:id="colStart" text="Start Time" prefWidth="120"/>
+                <TableColumn fx:id="colEnd" text="End Time" prefWidth="120"/>
+                <TableColumn fx:id="colSession" text="Session" prefWidth="120"/>
+            </columns>
+        </TableView>
+
+        <!-- BUTTONS BELOW TABLE -->
+        <HBox spacing="15" alignment="CENTER">
+            <Button text="Add Exam" fx:id="addButton" style="-fx-background-color:#2F80ED; -fx-text-fill:white; -fx-font-size:14px; -fx-background-radius:10;"/>
+            <Button text="Edit Selected" fx:id="editButton" style="-fx-background-color:#27AE60; -fx-text-fill:white; -fx-font-size:14px; -fx-background-radius:10;"/>
+            <Button text="Delete Selected" fx:id="deleteButton" style="-fx-background-color:#EB5757; -fx-text-fill:white; -fx-font-size:14px; -fx-background-radius:10;"/>
+            <Button text="Clear All" fx:id="clearButton" style="-fx-background-color:#F2994A; -fx-text-fill:white; -fx-font-size:14px; -fx-background-radius:10;"/>
+            <Button text="Export PDF" fx:id="pdfButton" style="-fx-background-color:#9B51E0; -fx-text-fill:white; -fx-font-size:14px; -fx-background-radius:10;"/>
+        </HBox>
+
+    </VBox>
+</AnchorPane>

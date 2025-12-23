@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+
+<AnchorPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="sample.ViewteacherController"
+            prefWidth="1200" prefHeight="700"
+            style="-fx-background-color: linear-gradient(to bottom right, #0f2027, #203a43, #2c5364);">
+
+    <!-- Centered container for search + table -->
+    <VBox alignment="TOP_CENTER" spacing="20"
+          layoutX="150" layoutY="50" prefWidth="900" prefHeight="600">
+
+        <!-- Search Box -->
+        <HBox alignment="CENTER_LEFT" spacing="10">
+            <Label text="Search Teacher:" style="-fx-text-fill: white; -fx-font-size: 14px;"/>
+            <TextField fx:id="searchField" promptText="Enter Teacher Name or ID" prefWidth="300"/>
+            <Button text="Search" fx:id="searchBtn" style="-fx-background-color: #00b894; -fx-text-fill: white; -fx-font-radius: 5;"/>
+        </HBox>
+
+<TableView fx:id="teacherTable" prefWidth="1300" prefHeight="500"
+           style="-fx-background-radius: 10; -fx-border-radius: 10; -fx-background-color: rgba(255,255,255,0.95);">
+
+<columns>
+    <TableColumn fx:id="colTeacherId" text="Teacher ID" prefWidth="100"/>
+    <TableColumn fx:id="colName" text="Name" prefWidth="150"/>
+    <TableColumn fx:id="colDegree" text="Degree" prefWidth="150"/>
+    <TableColumn fx:id="colExperience" text="Experience (Years)" prefWidth="100"/>
+    <TableColumn fx:id="colBirthDate" text="Birth Date" prefWidth="120"/>
+    <TableColumn fx:id="colEmail" text="Email" prefWidth="180"/>
+    <TableColumn fx:id="colJoinDate" text="Joining Date" prefWidth="120"/> <!-- NEW -->
+    <TableColumn fx:id="colStandard" text="Standard/Class" prefWidth="100"/>
+    <TableColumn fx:id="colAddress" text="Address" prefWidth="150"/>
+</columns>
+
+</TableView>
+    </VBox>
+</AnchorPane>
+

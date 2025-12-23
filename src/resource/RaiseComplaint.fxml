@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<AnchorPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="sample.RaiseComplaintController"
+            prefWidth="1200" prefHeight="700"
+            style="-fx-background-color: linear-gradient(to bottom right, #0f2027, #203a43, #2c5364);">
+
+    <VBox alignment="CENTER" spacing="20"
+          layoutX="230" layoutY="120"
+          style="-fx-background-color: rgba(255,255,255,0.95); 
+                 -fx-padding: 30; 
+                 -fx-background-radius: 15; 
+                 -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 15, 0.3, 0, 8);">
+
+        <!-- Heading -->
+        <Label text="Raise Complaint" 
+               style="-fx-font-size: 22px; -fx-font-weight: bold;" />
+
+        <!-- GridPane for form fields -->
+        <GridPane hgap="15" vgap="15">
+            <columnConstraints>
+                <ColumnConstraints halignment="RIGHT" minWidth="150"/>
+                <ColumnConstraints minWidth="300"/>
+            </columnConstraints>
+
+            <children>
+                <!-- Standard -->
+                <Label text="Standard:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="comboStandard" GridPane.rowIndex="0" GridPane.columnIndex="1"
+                          promptText="Select Standard"/>
+
+                <!-- Complaint ID -->
+                <Label text="Complaint ID:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtComplaintID" GridPane.rowIndex="1" GridPane.columnIndex="1"
+                           promptText="Auto-generated" editable="false"/>
+
+                <!-- Title -->
+                <Label text="Title:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtTitle" GridPane.rowIndex="2" GridPane.columnIndex="1"
+                           promptText="Enter title"/>
+
+                <!-- Description -->
+                <Label text="Description:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <TextArea fx:id="txtDescription" GridPane.rowIndex="3" GridPane.columnIndex="1"
+                          promptText="Enter complaint details"
+                          prefHeight="120" wrapText="true"/>
+            </children>
+        </GridPane>
+
+        <!-- Disclaimer for Complaint ID -->
+        <Label text="Note: Keep this Complaint ID to check your complaint status later."
+               style="-fx-font-size: 12px; -fx-text-fill: red;" />
+
+        <!-- Buttons -->
+        <HBox spacing="15" alignment="CENTER">
+            <children>
+                <Button text="Submit" fx:id="btnSubmit" 
+                        style="-fx-background-color: #4fc3f7; -fx-text-fill: white;"/>
+                <Button text="Clear" fx:id="btnClear" 
+                        style="-fx-background-color: #ef5350; -fx-text-fill: white;"/>
+            </children>
+        </HBox>
+                
+            <!-- Check Status Section -->
+<HBox spacing="10" alignment="CENTER_LEFT">
+    <Label text="Enter Complaint ID to Check Status:" />
+    <TextField fx:id="txtCheckComplaintID" promptText="Complaint ID"/>
+    <Button text="Check Status" fx:id="btnCheckStatus"/>
+</HBox>
+
+<!-- Status Display -->
+<Label fx:id="lblStatus" text="" style="-fx-text-fill: red; -fx-font-weight: bold;"/>
+    
+                
+                
+        <!-- Status Label -->
+     
+    </VBox>
+</AnchorPane>

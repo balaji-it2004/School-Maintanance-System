@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<AnchorPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="sample.ViewComplaintController"
+            prefWidth="1200" prefHeight="700"
+            style="-fx-background-color: linear-gradient(to bottom right, #f0f4f8, #d9e2ec);">
+
+    <!-- Scrollable container for complaints -->
+    <ScrollPane fx:id="scrollPane"
+                layoutX="50" layoutY="50"
+                prefWidth="1100" prefHeight="600"
+                style="-fx-background-color: transparent; -fx-background: transparent;">
+        <VBox fx:id="complaintList" spacing="20" alignment="CENTER">
+            <padding>
+                <Insets top="20" right="50" bottom="20" left="50"/>
+            </padding>
+        </VBox>
+    </ScrollPane>
+
+    <!-- Clear Button -->
+    <Button text="Clear All" layoutX="50" layoutY="15" 
+            onAction="#handleClearAll" 
+            style="-fx-font-size: 14px; -fx-background-color: #ff4d4d; -fx-text-fill: white; -fx-background-radius: 5;" />
+
+</AnchorPane>

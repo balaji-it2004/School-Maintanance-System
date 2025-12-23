@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<AnchorPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="sample.RemoveStudentController"
+            prefWidth="1200" prefHeight="700"
+            style="-fx-background-color: linear-gradient(to bottom right, #0f2027, #203a43, #2c5364);">
+
+    <VBox alignment="CENTER" spacing="12"
+          layoutX="400" layoutY="100"
+          style="-fx-background-color: rgba(255,255,255,0.95); 
+                 -fx-padding: 30; 
+                 -fx-background-radius: 15; 
+                 -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 15, 0.3, 0, 8);">
+        <children>
+
+            <Label text="Remove Student" style="-fx-font-size: 22px; -fx-font-weight: bold;" />
+
+            <GridPane hgap="10" vgap="10">
+                <columnConstraints>
+                    <ColumnConstraints halignment="RIGHT" minWidth="120"/>
+                    <ColumnConstraints minWidth="250"/>
+                </columnConstraints>
+                <children>
+                    <!-- Student ID or Name -->
+                    <Label text="Student ID / Name:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <TextField fx:id="studentIdNameField" GridPane.rowIndex="0" GridPane.columnIndex="1" promptText="Enter ID or Name"/>
+
+                    <!-- Standard -->
+                    <Label text="Standard:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <TextField fx:id="standardField" GridPane.rowIndex="1" GridPane.columnIndex="1" promptText="Enter Standard"/>
+
+                    <!-- Section -->
+                    <Label text="Section:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                    <TextField fx:id="sectionField" GridPane.rowIndex="2" GridPane.columnIndex="1" promptText="Enter Section"/>
+                </children>
+            </GridPane>
+
+            <HBox spacing="15" alignment="CENTER">
+                <children>
+                    <Button text="Search" fx:id="searchBtn" style="-fx-background-color: #42a5f5; -fx-text-fill: white;"/>
+                    <Button text="Remove" fx:id="removeBtn" style="-fx-background-color: #ef5350; -fx-text-fill: white;"/>
+                    <Button text="Clear" fx:id="clearBtn" style="-fx-background-color: #9e9e9e; -fx-text-fill: white;"/>
+                </children>
+            </HBox>
+
+            <Label fx:id="statusLabel" text="" style="-fx-text-fill: #333;"/>
+
+        </children>
+    </VBox>
+</AnchorPane>

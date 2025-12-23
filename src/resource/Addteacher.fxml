@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="sample.AddteacherController"
+            prefWidth="1100" prefHeight="700"
+            style="-fx-background-color: linear-gradient(to bottom right, #0f2027, #203a43, #2c5364);">
+
+    <!-- Center the card using layoutX/Y -->
+    <VBox alignment="CENTER" spacing="12"
+          layoutX="400" layoutY="100"
+          style="-fx-background-color: rgba(255,255,255,0.95); 
+                 -fx-padding: 30; 
+                 -fx-background-radius: 15; 
+                 -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 15, 0.3, 0, 8);">
+
+        <Label text="Add Teacher Details"
+               style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #0f2027;"/>
+
+        <Separator prefWidth="250"/>
+
+        <!-- Normal width TextFields -->
+        <TextField fx:id="teacherIdField" promptText="Teacher ID" prefWidth="300"/>
+        <TextField fx:id="nameField" promptText="Name" prefWidth="300"/>
+        <TextField fx:id="degreeField" promptText="Degree" prefWidth="300"/>
+        <TextField fx:id="experienceField" promptText="Experience (Years)" prefWidth="300"/>
+        <DatePicker fx:id="birthDatePicker" promptText="Birth Date" prefWidth="300"/>
+        <TextField fx:id="emailField" promptText="Email Address" prefWidth="300"/>
+        <DatePicker fx:id="joinDatePicker" promptText="Join Date" prefWidth="300"/>
+        <TextField fx:id="standardField" promptText="Standard/Class" prefWidth="300"/>
+        <TextField fx:id="addressField" promptText="Address" prefWidth="300"/>
+
+
+        <!-- Submit button -->
+        <Button fx:id="submitBtn" text="Add" prefWidth="150"
+                style="-fx-background-color: linear-gradient(to right, #00b894, #00cec9); 
+                       -fx-text-fill: white; 
+                       -fx-font-size: 14px; 
+                       -fx-font-weight: bold; 
+                       -fx-background-radius: 10; 
+                       -fx-cursor: hand;"
+                onAction="#handleSubmit"/>
+    </VBox>
+</AnchorPane>

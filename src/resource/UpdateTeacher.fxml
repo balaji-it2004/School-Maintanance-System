@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<AnchorPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="sample.UpdateTeacherController"
+            prefWidth="1200" prefHeight="700"
+            style="-fx-background-color: linear-gradient(to bottom right, #0f2027, #203a43, #2c5364);">
+
+      <VBox alignment="CENTER" spacing="12"
+          layoutX="400" layoutY="100"
+          style="-fx-background-color: rgba(255,255,255,0.95); 
+                 -fx-padding: 30; 
+                 -fx-background-radius: 15; 
+                 -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 15, 0.3, 0, 8);">
+        
+<children>
+            <Label text="Update Teacher Details" style="-fx-font-size: 20px; -fx-font-weight: bold;" />
+
+            <GridPane hgap="10" vgap="10">
+                <columnConstraints>
+                    <ColumnConstraints halignment="RIGHT" minWidth="120"/>
+                    <ColumnConstraints minWidth="250"/>
+                </columnConstraints>
+
+                <children>
+                    <Label text="Teacher ID:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <TextField fx:id="teacherIdField" GridPane.rowIndex="0" GridPane.columnIndex="1" promptText="Enter ID"/>
+
+                    <Label text="Name:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <TextField fx:id="nameField" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                    <Label text="Standard_class:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                    <TextField fx:id="standardField" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                    <Label text="Email:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                    <TextField fx:id="emailField" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                    <Label text="Address:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                    <TextField fx:id="addressField" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+                </children>
+            </GridPane>
+
+            <HBox spacing="15" alignment="CENTER">
+                <children>
+                    <Button text="Search" fx:id="searchBtn" style="-fx-background-color: #4fc3f7; -fx-text-fill: white;"/>
+                    <Button text="Update" fx:id="updateBtn" style="-fx-background-color: #26a69a; -fx-text-fill: white;"/>
+                    <Button text="Clear" fx:id="clearBtn" style="-fx-background-color: #ef5350; -fx-text-fill: white;"/>
+                </children>
+            </HBox>
+
+        </children>
+    </VBox>
+
+</AnchorPane>
+

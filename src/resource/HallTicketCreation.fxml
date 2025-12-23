@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<AnchorPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="sample.HallTicketCreationController"
+            prefWidth="1200" prefHeight="750"
+            style="-fx-background-color: linear-gradient(to bottom, #f5f7fa, #c3cfe2);">
+
+    <VBox spacing="20" alignment="TOP_CENTER" layoutX="20" layoutY="20" prefWidth="960">
+        
+        <!-- Header -->
+        <Label text="SCHOOL HALL TICKET GENERATOR"
+               style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #1a237e;"/>
+
+        <!-- Student Info Box -->
+        <GridPane hgap="20" vgap="10">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+            <columnConstraints>
+                <ColumnConstraints halignment="RIGHT" minWidth="150"/>
+                <ColumnConstraints halignment="LEFT" minWidth="250"/>
+                <ColumnConstraints halignment="RIGHT" minWidth="150"/>
+                <ColumnConstraints halignment="LEFT" minWidth="250"/>
+            </columnConstraints>
+
+            <Label text="Student Name:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+            <TextField fx:id="studentNameField" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+            <Label text="Register No:" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+            <TextField fx:id="registerNoField" GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+
+            <Label text="Standard:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+            <ComboBox fx:id="standardCombo" GridPane.columnIndex="1" GridPane.rowIndex="1"
+                      promptText="Select Standard"/>
+
+            <Label text="Section:" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+            <ComboBox fx:id="sectionCombo" GridPane.columnIndex="3" GridPane.rowIndex="1"
+                      promptText="Select Section"/>
+
+            <Label text="Exam Name:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+            <TextField fx:id="examNameField" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+            <Label text="Exam Date:" GridPane.columnIndex="2" GridPane.rowIndex="2"/>
+            <DatePicker fx:id="examDatePicker" GridPane.columnIndex="3" GridPane.rowIndex="2"/>
+        </GridPane>
+
+        <Separator prefWidth="900"/>
+
+      
+      <!-- Hall Ticket Preview -->
+<VBox fx:id="hallTicketPreview" spacing="10" style="-fx-border-color: black; -fx-border-width: 2; -fx-background-color: white;"
+      alignment="TOP_CENTER">
+
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+            
+            <Label text="ABC Matriculation Higher Secondary School"
+                   style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
+            <Label text="123, Main Road, Chennai - 600001 | Ph: 044-23456789"
+                   style="-fx-font-size: 14px; -fx-text-fill: #424242;"/>
+            <Separator prefWidth="800"/>
+            <Label text="HALL TICKET" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+            <GridPane hgap="20" vgap="10">
+                <padding>
+                    <Insets top="10" right="10" bottom="10" left="10"/>
+                </padding>
+
+                <Label text="Student Name:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                <Label fx:id="previewName" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+                <Label text="Register No:" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+                <Label fx:id="previewRegNo" GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+
+                <Label text="Standard:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                <Label fx:id="previewStandard" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+                <Label text="Section:" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+                <Label fx:id="previewSection" GridPane.columnIndex="3" GridPane.rowIndex="1"/>
+
+                <Label text="Exam Name:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                <Label fx:id="previewExam" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+                <Label text="Exam Date:" GridPane.columnIndex="2" GridPane.rowIndex="2"/>
+                <Label fx:id="previewDate" GridPane.columnIndex="3" GridPane.rowIndex="2"/>
+            </GridPane>
+        </VBox>
+
+        <!-- Buttons -->
+        <HBox spacing="20" alignment="CENTER">
+            <Button text="Generate Preview" fx:id="generateButton" onAction="#generatePreview"
+                    style="-fx-background-color: #5c6bc0; -fx-text-fill: white; -fx-font-weight: bold;"
+                    prefWidth="150" prefHeight="40"/>
+            <Button text="Print Hall Ticket" fx:id="printButton" onAction="#saveHallTicketAsPDF"
+                    style="-fx-background-color: #2e7d32; -fx-text-fill: white; -fx-font-weight: bold;"
+                    prefWidth="150" prefHeight="40"/>
+        </HBox>
+    </VBox>
+
+</AnchorPane>

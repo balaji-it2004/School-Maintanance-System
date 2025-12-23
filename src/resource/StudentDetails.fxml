@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.effect.DropShadow?>
+
+<AnchorPane xmlns:fx="http://javafx.com/fxml" fx:controller="sample.StudentDetailsController"
+            prefWidth="1200" prefHeight="700"
+            style="-fx-background-color: linear-gradient(to bottom right, #0f2027, #203a43, #2c5364);">
+
+    <Label text="Student Management" layoutX="385" layoutY="40"
+           style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+
+    <!-- GridPane for 2x2 button layout -->
+   <GridPane layoutX="310" layoutY="150" hgap="80" vgap="80" alignment="CENTER">
+
+    <!-- Row 0, Column 0 -->
+    <Button fx:id="addBtn" text="Add Student" prefWidth="180" prefHeight="180"
+            style="-fx-background-radius: 90; -fx-font-size: 18px;
+                   -fx-background-color: linear-gradient(to bottom right, #56CCF2, #2F80ED);
+                   -fx-text-fill: white; -fx-cursor: hand;">
+        <effect>
+            <DropShadow radius="15" color="#00000088"/>
+        </effect>
+        <GridPane.rowIndex>0</GridPane.rowIndex>
+        <GridPane.columnIndex>0</GridPane.columnIndex>
+    </Button>
+
+    <!-- Row 0, Column 1 -->
+    <Button fx:id="viewBtn" text="View Student" prefWidth="180" prefHeight="180"
+            style="-fx-background-radius: 90; -fx-font-size: 18px;
+                   -fx-background-color: linear-gradient(to bottom right, #11998e, #38ef7d);
+                   -fx-text-fill: white; -fx-cursor: hand;">
+        <effect>
+            <DropShadow radius="15" color="#00000088"/>
+        </effect>
+        <GridPane.rowIndex>0</GridPane.rowIndex>
+        <GridPane.columnIndex>1</GridPane.columnIndex>
+    </Button>
+
+    <!-- Row 1, Column 0 -->
+    <Button fx:id="updateBtn" text="Update Student" prefWidth="180" prefHeight="180"
+            style="-fx-background-radius: 90; -fx-font-size: 18px;
+                   -fx-background-color: linear-gradient(to bottom right, #f7971e, #ffd200);
+                   -fx-text-fill: white; -fx-cursor: hand;">
+        <effect>
+            <DropShadow radius="15" color="#00000088"/>
+        </effect>
+        <GridPane.rowIndex>1</GridPane.rowIndex>
+        <GridPane.columnIndex>0</GridPane.columnIndex>
+    </Button>
+
+    <!-- Row 1, Column 1 -->
+    <Button fx:id="removeBtn" text="Remove Student" prefWidth="180" prefHeight="180"
+            style="-fx-background-radius: 90; -fx-font-size: 18px;
+                   -fx-background-color: linear-gradient(to bottom right, #cb2d3e, #ef473a);
+                   -fx-text-fill: white; -fx-cursor: hand;">
+        <effect>
+            <DropShadow radius="15" color="#00000088"/>
+        </effect>
+        <GridPane.rowIndex>1</GridPane.rowIndex>
+        <GridPane.columnIndex>1</GridPane.columnIndex>
+    </Button>
+
+</GridPane>
+
+
+</AnchorPane>

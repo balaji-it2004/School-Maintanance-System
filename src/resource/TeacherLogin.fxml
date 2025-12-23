@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<AnchorPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="sample.TeacherLoginController"
+            prefWidth="850" prefHeight="550"
+            style="-fx-background-color: #f2f2f2;">
+
+    <!-- Title -->
+    <Label text="Teacher QR Login"
+           layoutX="310" layoutY="20"
+           style="-fx-font-size: 26; -fx-font-weight: bold;" />
+
+    <!-- Camera View Box -->
+    <StackPane fx:id="webcamPane"
+               layoutX="225" layoutY="100"
+               prefWidth="400" prefHeight="300"
+               style="-fx-background-color: #000000;
+                      -fx-border-color: #333;
+                      -fx-border-width: 3;
+                      -fx-background-radius: 10;
+                      -fx-border-radius: 10;">
+    </StackPane>
+
+    <!-- Buttons -->
+    <HBox spacing="20" layoutX="300" layoutY="430">
+        <Button fx:id="btnStartScan" text="Start Scanning"
+                onAction="#startScan"
+                style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-size: 14; -fx-font-weight: bold;"/>
+
+        <Button fx:id="btnStopScan" text="Stop Camera"
+                onAction="#stopScan"
+                style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-font-size: 14; -fx-font-weight: bold;"/>
+    </HBox>
+
+</AnchorPane>

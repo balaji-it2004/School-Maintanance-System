@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<AnchorPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="sample.EnterStudentMarksController"
+            prefWidth="1100" prefHeight="650"
+            style="-fx-background-color: #f9fafc;">
+
+    <!-- ===== Title Section ===== -->
+    <Label text="Enter Student Marks"
+           layoutX="30" layoutY="25"
+           style="-fx-font-size: 22; -fx-font-weight: bold; -fx-text-fill: #2c3e50;" />
+
+    <!-- ===== Top Filter Section ===== -->
+    <HBox spacing="15" layoutX="30" layoutY="70"
+          style="-fx-background-color: #fff; -fx-padding: 15; -fx-background-radius: 8; 
+                 -fx-effect: dropshadow(two-pass-box, rgba(0,0,0,0.1), 8,0,0,2);">
+        <children>
+            <VBox spacing="5">
+                <Label text="Standard:" style="-fx-font-weight: bold;" />
+                <ComboBox fx:id="comboStandard" prefWidth="140" promptText="Select Class" />
+            </VBox>
+            <VBox spacing="5">
+                <Label text="Section:" style="-fx-font-weight: bold;" />
+                <ComboBox fx:id="comboSection" prefWidth="120" promptText="Select Section" />
+            </VBox>
+            <VBox spacing="5">
+                <Label text="Exam Type:" style="-fx-font-weight: bold;" />
+                <TextField fx:id="txtExamName" prefWidth="180" promptText="Type Exam Name" />
+            </VBox>
+            <VBox spacing="5" fx:id="groupBox">
+                <Label text="Group (11/12 only):" style="-fx-font-weight: bold;" />
+                <ComboBox fx:id="comboGroup" prefWidth="150" promptText="CS / Bio" />
+            </VBox>
+            <VBox spacing="5">
+                <Label text="Exam Month:" style="-fx-font-weight: bold;" />
+                <ComboBox fx:id="comboExamMonth" prefWidth="150" promptText="Select Month"/>
+               
+            </VBox>
+            <Button fx:id="btnLoadStudents" text="Load Students"
+                    style="-fx-background-color: #3498db; -fx-text-fill: white; 
+                           -fx-font-weight: bold; -fx-background-radius: 6;" 
+                    prefHeight="38" onAction="#loadStudents"/>
+        </children>
+    </HBox>
+
+    <!-- ===== Table for Marks Entry ===== -->
+    <TableView fx:id="tableMarks"
+               layoutX="30" layoutY="150"
+               prefWidth="1040" prefHeight="400"
+               style="-fx-background-color: white; -fx-border-color: #ccc; -fx-border-radius: 6;">
+        <columns>
+            <TableColumn fx:id="colRollNo" text="Roll No" prefWidth="80" />
+            <TableColumn fx:id="colName" text="Student Name" prefWidth="180" />
+        </columns>
+    </TableView>
+
+    <!-- ===== Action Buttons ===== -->
+    <HBox spacing="15" layoutX="30" layoutY="580">
+        <children>
+            <Button fx:id="btnSave" text="Save Marks"
+                    style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold;
+                           -fx-background-radius: 6; -fx-padding: 8 20;"
+                    onAction="#saveMarks"/>
+         
+            <Button fx:id="btnClear" text="Clear"
+                    style="-fx-background-color: #e67e22; -fx-text-fill: white; -fx-font-weight: bold;
+                           -fx-background-radius: 6; -fx-padding: 8 20;"
+                    onAction="#clearForm"/>
+            
+        </children>
+    </HBox>
+
+</AnchorPane>

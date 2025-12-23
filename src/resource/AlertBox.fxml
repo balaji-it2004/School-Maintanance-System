@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.geometry.Pos?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+
+<StackPane xmlns:fx="http://javafx.com/fxml"
+           fx:controller="sample.AlertBoxController"
+           alignment="CENTER"
+           prefWidth="400" prefHeight="330"
+
+           translateX="330"
+           translateY="150">
+
+    <VBox spacing="12" alignment="CENTER"
+          style="-fx-background-color: black; -fx-padding: 20; -fx-background-radius: 6; -fx-border-radius: 6; -fx-border-color: #ccc;">
+
+        <Label text="Send Alert Message" style="-fx-font-size: 16px; -fx-font-weight: bold;-fx-text-fill: red;"/>
+
+        <TextArea fx:id="descriptionArea" promptText="Type message..."
+                  wrapText="true" prefHeight="120" prefWidth="300"/>
+
+        <HBox spacing="15" alignment="CENTER">
+            <Button fx:id="sendButton" text="Send" prefWidth="90"/>
+            <Button fx:id="clearButton" text="Clear" prefWidth="90"/>
+        </HBox>
+
+    </VBox>
+
+</StackPane>

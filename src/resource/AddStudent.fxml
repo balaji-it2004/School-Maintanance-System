@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="sample.AddStudentController"
+            prefWidth="1100" prefHeight="700"
+            style="-fx-background-color: linear-gradient(to bottom right, #0f2027, #203a43, #2c5364);">
+
+    <!-- Center the card using layoutX/Y -->
+    <VBox alignment="CENTER" spacing="12"
+          layoutX="370" layoutY="50"
+          style="-fx-background-color: rgba(255,255,255,0.95); 
+                 -fx-padding: 30; 
+                 -fx-background-radius: 15; 
+                 -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 15, 0.3, 0, 8);">
+
+        <Label text="Add Student Details"
+               style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #0f2027;"/>
+
+        <Separator prefWidth="250" />
+
+      <TextField fx:id="studentIdField" promptText="Student ID" prefWidth="300"/>
+     <TextField fx:id="studentNameField" promptText="Student Name" prefWidth="300"/>
+     <ComboBox fx:id="genderComboBox" prefWidth="300" promptText="Select Gender"/>
+     <DatePicker fx:id="dobPicker" promptText="Date of Birth" prefWidth="300"/>
+     <TextField fx:id="bloodGroupField" promptText="Blood Group" prefWidth="300"/>
+    <TextField fx:id="parentPhoneField" promptText="Parent Phone Number" prefWidth="300"/>
+    <TextField fx:id="emailField" promptText="Email Address" prefWidth="300"/>
+    <TextField fx:id="addressField" promptText="Address" prefWidth="300"/>
+    <TextField fx:id="currentStandardField" promptText="Current Standard" prefWidth="300"/>
+     <TextField fx:id="currentSectionField" promptText="Current Section" prefWidth="300"/>
+    <TextField fx:id="mediumField" promptText="Medium" prefWidth="300"/>
+    <DatePicker fx:id="joiningDatePicker" promptText="Joining Date" prefWidth="300"/>
+
+
+        <!-- Submit button -->
+        <Button fx:id="submitBtn" text="Add" prefWidth="150"
+                style="-fx-background-color: linear-gradient(to right, #00b894, #00cec9); 
+                       -fx-text-fill: white; 
+                       -fx-font-size: 14px; 
+                       -fx-font-weight: bold; 
+                       -fx-background-radius: 10; 
+                       -fx-cursor: hand;"
+                onAction="#handleAddStudent"/>
+    </VBox>
+</AnchorPane>
